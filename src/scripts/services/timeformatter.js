@@ -51,8 +51,15 @@ export default class TimeFormatter {
     const daysAsHours = days * HOURS_IN_DAY + hours;
 
     return {
-      d: days, h: hours, m: minutes, s: seconds, t: tenths,
-      ht: hoursTotal, mt: minutesTotal, st: secondsTotal, tt: tenthsTotal,
+      d: days,
+      h: hours,
+      m: minutes,
+      s: seconds,
+      t: tenths,
+      ht: hoursTotal,
+      mt: minutesTotal,
+      st: secondsTotal,
+      tt: tenthsTotal,
       dh: daysAsHours,
     };
   }
