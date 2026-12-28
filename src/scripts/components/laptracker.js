@@ -35,17 +35,17 @@ export default class Laptracker {
 
     const th1 = document.createElement('th');
     th1.classList.add('h5p-timekeeper-laptracker-table-head-lap');
-    th1.innerHTML = this.params.dictionary.get('l10n.lap');
+    th1.innerText = this.params.dictionary.get('l10n.lap');
     this.tablehead.appendChild(th1);
 
     const th2 = document.createElement('th');
     th2.classList.add('h5p-timekeeper-laptracker-table-head-time');
-    th2.innerHTML = this.params.dictionary.get('l10n.lapTime');
+    th2.innerText = this.params.dictionary.get('l10n.lapTime');
     this.tablehead.appendChild(th2);
 
     const th3 = document.createElement('th');
     th3.classList.add('h5p-timekeeper-laptracker-table-head-total');
-    th3.innerHTML = this.params.dictionary.get('l10n.totalTime');
+    th3.innerText = this.params.dictionary.get('l10n.totalTime');
     this.tablehead.appendChild(th3);
 
     table.appendChild(this.tablehead);
