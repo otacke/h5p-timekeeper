@@ -34,6 +34,22 @@
           "label": "Too late message",
           "description": "Optional message to display when the timer is opened after the target date and time.",
           "default": "Laikmatis jau pasibaigęs."
+        },
+        {
+          "label": "Suplanuoti pranešimai",
+          "entity": "pranešimas",
+          "field": {
+            "label": "Pranešimas",
+            "fields": [
+              {
+                "label": "Data ir laikas",
+                "description": "Pasirinkite laiką iki atgalinio skaičiavimo pabaigos."
+              },
+              {
+                "label": "Pranešimo tekstas"
+              }
+            ]
+          }
         }
       ]
     },
@@ -63,6 +79,22 @@
         {
           "label": "Keep state",
           "description": "If selected, the timer starts automatically when opened. It continues to run continuously, even if the user leaves the content. The timer cannot be paused or reset."
+        },
+        {
+          "label": "Suplanuoti pranešimai",
+          "entity": "pranešimas",
+          "field": {
+            "label": "Pranešimas",
+            "fields": [
+              {
+                "label": "Likęs laikas",
+                "description": "Įveskite už nulį didesnį laiką formatu M:SS arba H:MM:SS."
+              },
+              {
+                "label": "Pranešimo tekstas"
+              }
+            ]
+          }
         }
       ]
     },

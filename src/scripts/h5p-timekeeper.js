@@ -2,6 +2,7 @@ import Util from '@services/util.js';
 import { storeState } from '@services/h5p-util.js';
 import Dictionary from '@services/dictionary.js';
 import TimeFormatter from '@services/timeformatter.js';
+import TimedMessages from '@services/timed-messages.js';
 import Counter from '@components/counter.js';
 import Toolbar from '@components/toolbar/toolbar.js';
 import Laptracker from '@components/laptracker.js';
@@ -185,6 +186,17 @@ export default class Timekeeper extends H5P.EventDispatcher {
 
     dom.appendChild(this.component.getDOM());
 
+    const messages = this.params.mode === 'endtime' ?
+      this.params.datetimeGroup.timedMessages :
+      this.params.startTimeGroup.timedMessages;
+    if (this.params.mode !== 'stopwatch' && Array.isArray(messages) && messages.length) {
+      this.timedMessages = new TimedMessages(messages, this.endTimeMs);
+      this.message = document.createElement('div');
+      this.message.classList.add('h5p-timekeeper-message');
+      this.message.setAttribute('role', 'alert');
+      dom.appendChild(this.message);
+    }
+
     if (this.toolbar) {
       dom.appendChild(this.toolbar.getDOM());
     }
@@ -265,6 +277,18 @@ export default class Timekeeper extends H5P.EventDispatcher {
    */
   handleStateChanged(state, timeMs) {
     this.triggerTimerState(state, timeMs);
+
+    if (state === Counter.STATE_PLAYED && this.timedMessages) {
+      this.timedMessages.start(timeMs);
+      this.handleTick(timeMs);
+    }
+    else if (
+      (state === Counter.STATE_RESET || state === Counter.STATE_EXPIRED) &&
+      this.message?.textContent
+    ) {
+      this.message.textContent = '';
+      this.trigger('resize');
+    }
 
     if (!this.toolbar) {
       return; // No toolbar to update
@@ -375,6 +399,13 @@ export default class Timekeeper extends H5P.EventDispatcher {
    */
   handleTick(timeMs) {
     this.laptracker?.updateLap(timeMs);
+
+    const due = this.timedMessages?.getDue(timeMs);
+    if (due?.length) {
+      this.message.textContent = due.map((text) => Util.toPlainText(text)).join('\n');
+      this.message.scrollTop = 0;
+      this.trigger('resize');
+    }
   }
 
   /**
@@ -634,6 +665,7 @@ export default class Timekeeper extends H5P.EventDispatcher {
     if (this.params.mode === 'endtime') {
       this.autostart = true;
       this.finishedText = this.params.datetimeGroup.finishedText;
+      this.endTimeMs = new Date(this.params.datetimeGroup.endtime).getTime();
 
       this.component = new Counter(
         {
@@ -641,7 +673,8 @@ export default class Timekeeper extends H5P.EventDispatcher {
           canBePaused: false,
           canBeReset: false,
           // eslint-disable-next-line no-magic-numbers
-          timeToCount: (new Date(this.params.datetimeGroup.endtime) - new Date()) / 1000,
+          timeToCount: (this.endTimeMs - Date.now()) / 1000,
+          targetTimeMs: this.endTimeMs,
           finishedText: this.params.datetimeGroup.finishedText,
           tooLateText: this.params.datetimeGroup.tooLateText,
           format: this.params.timeFormat,
@@ -651,6 +684,9 @@ export default class Timekeeper extends H5P.EventDispatcher {
         {
           onStateChanged: (state, timeMs) => {
             this.handleStateChanged(state, timeMs);
+          },
+          onTick: (timeMs) => {
+            this.handleTick(timeMs);
           },
           onExpired: () => {
             this.handleFinished();
@@ -700,6 +736,9 @@ export default class Timekeeper extends H5P.EventDispatcher {
         {
           onStateChanged: (state, timeMs) => {
             this.handleStateChanged(state, timeMs);
+          },
+          onTick: (timeMs) => {
+            this.handleTick(timeMs);
           },
           onExpired: () => {
             this.handleFinished();

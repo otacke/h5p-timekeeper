@@ -34,6 +34,22 @@
           "label": "Mensaxe para demasiado tarde",
           "description": "Mensaxe opcional para mostrar cando se abre o temporizador despois da data e hora establecidas.",
           "default": "O temporizador xa caducou."
+        },
+        {
+          "label": "Mensaxes programadas",
+          "entity": "mensaxe",
+          "field": {
+            "label": "Mensaxe",
+            "fields": [
+              {
+                "label": "Data e hora",
+                "description": "Escolle un momento anterior á fin da conta atrás."
+              },
+              {
+                "label": "Texto da mensaxe"
+              }
+            ]
+          }
         }
       ]
     },
@@ -63,6 +79,22 @@
         {
           "label": "Manter estado",
           "description": "Ao seleccionalo, o temporizador iniciarase automaticamente ao abrilo. Continuará funcionando continuamente, incluso se o usuario deixa o contido. O temporizador non pode pausarse nin restablecerse."
+        },
+        {
+          "label": "Mensaxes programadas",
+          "entity": "mensaxe",
+          "field": {
+            "label": "Mensaxe",
+            "fields": [
+              {
+                "label": "Tempo restante",
+                "description": "Introduce un tempo maior ca cero en formato M:SS ou H:MM:SS."
+              },
+              {
+                "label": "Texto da mensaxe"
+              }
+            ]
+          }
         }
       ]
     },

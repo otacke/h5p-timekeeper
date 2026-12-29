@@ -11,6 +11,19 @@
     flex-direction: column;
     justify-content: center;
 
+    .h5p-timekeeper-message:not(:empty) {
+      background-color: main.$color-primary-10;
+      border-inline-start: 0.25em solid main.$color-primary;
+      box-sizing: border-box;
+      max-height: 8em;
+      min-height: 2.5em;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      padding: 0.5em main.$margin-default;
+      white-space: pre-line;
+      width: 100%;
+    }
+
     .h5p-timekeeper-introduction {
       width: 100%;
 
@@ -23,6 +36,8 @@
   &.h5p-fullscreen {
     .h5p-timekeeper-main {
       height: 100%;
+      justify-content: flex-start;
+      overflow: auto;
 
       .h5p-timekeeper-introduction {
         max-height: 15%;

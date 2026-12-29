@@ -34,6 +34,22 @@
           "label": "Mensaje para demasiado tarde",
           "description": "Mensaje opcional mostrado cuando el temporizador se abre después de la fecha y hora establecidas.",
           "default": "El temporizador ya ha expirado."
+        },
+        {
+          "label": "Mensajes programados",
+          "entity": "mensaje",
+          "field": {
+            "label": "Mensaje",
+            "fields": [
+              {
+                "label": "Fecha y hora",
+                "description": "Elige un momento anterior al final de la cuenta atrás."
+              },
+              {
+                "label": "Texto del mensaje"
+              }
+            ]
+          }
         }
       ]
     },
@@ -63,6 +79,22 @@
         {
           "label": "Conservar estado",
           "description": "Si se selecciona, el cronómetro comenzará automáticamente al abrir. Continuará corriendo de forma continua, aunque el usuario abandone el contenido. el cronómetro no puede ser pausado ni reiniciado."
+        },
+        {
+          "label": "Mensajes programados",
+          "entity": "mensaje",
+          "field": {
+            "label": "Mensaje",
+            "fields": [
+              {
+                "label": "Tiempo restante",
+                "description": "Introduce un tiempo mayor que cero en formato M:SS o H:MM:SS."
+              },
+              {
+                "label": "Texto del mensaje"
+              }
+            ]
+          }
         }
       ]
     },

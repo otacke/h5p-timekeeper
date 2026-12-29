@@ -52,7 +52,7 @@ export default class Counter {
     }
     else {
       this.timer = new Timer(
-        { interval: 250 }, timerCallbacks,
+        { interval: 250, targetTimeMs: this.params.targetTimeMs }, timerCallbacks,
       );
     }
 
@@ -127,8 +127,16 @@ export default class Counter {
    */
   // eslint-disable-next-line no-magic-numbers
   start(timeMs = this.params.timeToCount * 1000) {
-    // Adding + 1000, because 'done' is triggered one second too late
+    // The content may only have become visible well after it was created.
+    if (Number.isFinite(this.params.targetTimeMs)) {
+      timeMs = this.params.targetTimeMs - Date.now();
+      if (this.params.keepState) {
+        timeMs = Math.max(0, timeMs);
+      }
+    }
+
     if (timeMs < 0) {
+      this.setCounter(this.params.tooLateText || '0');
       return;
     }
 

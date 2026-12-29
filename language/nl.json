@@ -34,6 +34,22 @@
           "label": "Te laat bericht",
           "description": "Een optioneel bericht om weer te geven wanneer de timer wordt geopend na de streefdatum en -tijd.",
           "default": "De timer is al afgelopen."
+        },
+        {
+          "label": "Geplande berichten",
+          "entity": "bericht",
+          "field": {
+            "label": "Bericht",
+            "fields": [
+              {
+                "label": "Datum en tijd",
+                "description": "Kies een tijdstip voordat de timer afloopt."
+              },
+              {
+                "label": "Berichttekst"
+              }
+            ]
+          }
         }
       ]
     },
@@ -63,6 +79,22 @@
         {
           "label": "Keep state",
           "description": "If selected, the timer starts automatically when opened. It continues to run continuously, even if the user leaves the content. The timer cannot be paused or reset."
+        },
+        {
+          "label": "Geplande berichten",
+          "entity": "bericht",
+          "field": {
+            "label": "Bericht",
+            "fields": [
+              {
+                "label": "Resterende tijd",
+                "description": "Voer een tijd groter dan nul in met de indeling M:SS of H:MM:SS."
+              },
+              {
+                "label": "Berichttekst"
+              }
+            ]
+          }
         }
       ]
     },

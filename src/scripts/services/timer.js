@@ -10,6 +10,7 @@ export default class Timer {
    * @param {object} [params] Parameters.
    * @param {string} [params.mode] Mode: timer|stopwatch.
    * @param {number} [params.interval] Tick interval.
+   * @param {number} [params.targetTimeMs] Fixed deadline in milliseconds.
    * @param {object} [callbacks] Callbacks.
    * @param {function} [callbacks.onStateChanged] Timer state changed.
    * @param {function} [callbacks.onExpired] Timer has expired.
@@ -76,8 +77,8 @@ export default class Timer {
       return;
     }
 
+    clearTimeout(this.timeout);
     this.setState(Timer.STATE_PAUSED);
-    this.startTime = this.getTime();
   }
 
   /**
@@ -88,6 +89,7 @@ export default class Timer {
       return;
     }
 
+    this.startTime = new Date();
     this.setState(Timer.STATE_PLAYING);
 
     this.timeout = setTimeout(() => {
@@ -132,8 +134,10 @@ export default class Timer {
    */
   update() {
     if (this.state === Timer.STATE_PLAYING) {
-      const elapsed = new Date().getTime() - this.startTime;
-      const newTime = this.getTime() + elapsed * this.mode;
+      const now = Date.now();
+      const newTime = Number.isFinite(this.params.targetTimeMs) ?
+        this.params.targetTimeMs - now :
+        this.getTime() + (now - this.startTime) * this.mode;
       this.setTime(newTime);
       this.callbacks.onTick(newTime);
     }

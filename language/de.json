@@ -34,6 +34,22 @@
           "label": "Abschlussnachricht (beim Öffnen)",
           "description": "Optionale Nachricht, die angezeigt wird, wenn der Timer erst nach Erreichen des gewünschten Datums und der gewünschten Zeit geöffnet wird.",
           "default": "Der Timer ist bereits abgelaufen."
+        },
+        {
+          "label": "Zeitgesteuerte Nachrichten",
+          "entity": "Nachricht",
+          "field": {
+            "label": "Nachricht",
+            "fields": [
+              {
+                "label": "Datum und Uhrzeit",
+                "description": "Wähle einen Zeitpunkt vor dem Ende des Countdowns."
+              },
+              {
+                "label": "Nachrichtentext"
+              }
+            ]
+          }
         }
       ]
     },
@@ -63,6 +79,22 @@
         {
           "label": "Speichere Zustand",
           "description": "Wenn gewählt, startet der Timer automatisch beim Öffnen. Es läuft ununterbrochen weiter, auch wenn die Nutzenden den Inhalt verlassen. Der Timer kann nicht pausiert oder zurückgesetzt werden."
+        },
+        {
+          "label": "Zeitgesteuerte Nachrichten",
+          "entity": "Nachricht",
+          "field": {
+            "label": "Nachricht",
+            "fields": [
+              {
+                "label": "Verbleibende Zeit",
+                "description": "Gib eine Zeit größer als null im Format M:SS oder H:MM:SS ein."
+              },
+              {
+                "label": "Nachrichtentext"
+              }
+            ]
+          }
         }
       ]
     },

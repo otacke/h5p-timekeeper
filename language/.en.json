@@ -34,6 +34,22 @@
           "label": "Too late message",
           "description": "Optional message to display when the timer is opened after the target date and time.",
           "default": "The timer has already expired."
+        },
+        {
+          "label": "Timed messages",
+          "entity": "message",
+          "field": {
+            "label": "Message",
+            "fields": [
+              {
+                "label": "Date and time",
+                "description": "Choose a time before the countdown ends."
+              },
+              {
+                "label": "Message text"
+              }
+            ]
+          }
         }
       ]
     },
@@ -63,6 +79,22 @@
         {
           "label": "Keep state",
           "description": "If selected, the timer starts automatically when opened. It continues to run continuously, even if the user leaves the content. The timer cannot be paused or reset."
+        },
+        {
+          "label": "Timed messages",
+          "entity": "message",
+          "field": {
+            "label": "Message",
+            "fields": [
+              {
+                "label": "Time remaining",
+                "description": "Enter a time greater than zero in M:SS or H:MM:SS format."
+              },
+              {
+                "label": "Message text"
+              }
+            ]
+          }
         }
       ]
     },

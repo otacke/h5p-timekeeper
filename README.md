@@ -3,6 +3,16 @@ Use H5P as a timer or stopwatch.
 
 PLEASE NOTE: THIS CONTENT TYPE IS THE RESULT OF CONTRACT WORK WITH SPECIFIC REQUIREMENTS THAT MAY NOT MATCH YOUR OWN EXPECTATIONS. WHILE OLIVER IS THE DEVELOPER, HE'S MERELY THE CONTRACTOR WHO ALSO HAPPENED TO PLEAD FOR MAKING THIS CONTENT TYPE OPENLY AVAILABLE - SO YOU CAN USE IT FOR FREE. HOWEVER, HE IS NOT SUPPOSED TO PROVIDE FREE SUPPORT, ACCEPT FEATURE REQUESTS OR PULL REQUESTS. HE MAY DO SO, AND HE WILL PROBABLY ALSO CONTINUE WORKING ON THE CONTENT TYPE, BUT AT HIS OWN PACE. I HAVE DONATED WAY MORE OF MY SPARE TIME INTO THIS AND OTHER OPEN SOURCE PROJECTS THAN IS MAKES SENSE FROM AN ECONOMIC POINT OF VIEW. SO, IF YOU WANT TO REPORT AN ISSUE OR TO REQUEST A FEATURE, PLEASE DO, BUT ALSO BE AWARE THAT I WOULD NOT MIND BEING PAID FOR HONORABLE WORK ONCE IN A WHILE.
 
+## Timed messages
+In either countdown mode, add a reminder under **Timed messages**. For a
+date-based countdown, choose a date and time before the target. For a duration,
+enter the time remaining, e.g. `0:30` to notify learners with 30 seconds left.
+
+The message appears below the running timer until the next reminder, reset or
+expiry. Messages due on the same tick appear together. Opening or resuming saved
+content skips reminders that have already passed. Long messages scroll in place.
+Each new reminder starts at the top. The stopwatch is unaffected.
+
 ## Getting started
 Clone this repository with git and check out the branch that you are interested
 in (or choose the branch first and then download the archive, but learning

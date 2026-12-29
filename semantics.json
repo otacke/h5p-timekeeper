@@ -86,6 +86,33 @@
         "description": "Optional message to display when the timer is opened after the target date and time.",
         "default": "The timer has already expired.",
         "optional": true
+      },
+      {
+        "name": "timedMessages",
+        "type": "list",
+        "optional": true,
+        "min": 0,
+        "label": "Timed messages",
+        "entity": "message",
+        "field": {
+          "name": "timedMessage",
+          "type": "group",
+          "label": "Message",
+          "fields": [
+            {
+              "name": "time",
+              "type": "text",
+              "label": "Date and time",
+              "description": "Choose a time before the countdown ends.",
+              "widget": "datetime"
+            },
+            {
+              "name": "text",
+              "type": "text",
+              "label": "Message text"
+            }
+          ]
+        }
       }
     ],
     "widget": "showWhen",
@@ -147,6 +174,34 @@
         "label": "Keep state",
         "description": "If selected, the timer starts automatically when opened. It continues to run continuously, even if the user leaves the content. The timer cannot be paused or reset.",
         "default": false
+      },
+      {
+        "name": "timedMessages",
+        "type": "list",
+        "optional": true,
+        "min": 0,
+        "label": "Timed messages",
+        "entity": "message",
+        "field": {
+          "name": "timedMessage",
+          "type": "group",
+          "label": "Message",
+          "fields": [
+            {
+              "name": "time",
+              "type": "number",
+              "label": "Time remaining",
+              "description": "Enter a time greater than zero in M:SS or H:MM:SS format.",
+              "widget": "timecode",
+              "min": 1
+            },
+            {
+              "name": "text",
+              "type": "text",
+              "label": "Message text"
+            }
+          ]
+        }
       }
     ],
     "widget": "showWhen",

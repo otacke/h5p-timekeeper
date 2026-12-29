@@ -34,6 +34,22 @@
           "label": "Too late message",
           "description": "Optional message to display when the timer is opened after the target date and time.",
           "default": "The timer has already expired."
+        },
+        {
+          "label": "Programatutako mezuak",
+          "entity": "mezua",
+          "field": {
+            "label": "Mezua",
+            "fields": [
+              {
+                "label": "Data eta ordua",
+                "description": "Aukeratu atzerako kontaketa amaitu aurreko une bat."
+              },
+              {
+                "label": "Mezuaren testua"
+              }
+            ]
+          }
         }
       ]
     },
@@ -63,6 +79,22 @@
         {
           "label": "Keep state",
           "description": "If selected, the timer starts automatically when opened. It continues to run continuously, even if the user leaves the content. The timer cannot be paused or reset."
+        },
+        {
+          "label": "Programatutako mezuak",
+          "entity": "mezua",
+          "field": {
+            "label": "Mezua",
+            "fields": [
+              {
+                "label": "Geratzen den denbora",
+                "description": "Idatzi zero baino handiagoa den denbora M:SS edo H:MM:SS formatuan."
+              },
+              {
+                "label": "Mezuaren testua"
+              }
+            ]
+          }
         }
       ]
     },
